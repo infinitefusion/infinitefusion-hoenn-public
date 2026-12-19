@@ -25,6 +25,20 @@ class SystemOptionsScene < PokemonOption_Scene
 
   def pbGetOptions(inloadscreen = false)
     options = []
+    available_languages = Settings::LANGUAGES[Settings::GAME_ID]
+    if available_languages && available_languages.length >= 2
+      lang_names = available_languages.map { |l| l[0] }
+      options << EnumOption.new(_INTL("Language"), lang_names,
+                                proc { $PokemonSystem.language || 0 },
+                                proc { |value|
+                                  if $PokemonSystem.language != value
+                                    $PokemonSystem.language = value
+                                    MessageConfig.pbResetSystemFontName
+                                    pbLoadMessages('Data/' + available_languages[value][1])
+                                  end
+                                }, (getCurrentLanguage == :ITALIAN ? "Seleziona la lingua di gioco" : _INTL("Select the game language"))
+      )
+    end
     options << EnumOption.new(_INTL("Text Entry"), [_INTL("Cursor"), _INTL("Keyboard")],
                               proc { $PokemonSystem.textinput },
                               proc { |value| $PokemonSystem.textinput = value },

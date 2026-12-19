@@ -604,7 +604,8 @@ module Settings
       ["Français", "french.dat",:FRENCH],
       ["Français (Québec)", "french.dat", :FRENCH_QC],
       #["Español", "spanish.dat", :SPANISH],
-      ["中文", "chinese.dat", :CHINESE]
+      ["中文", "chinese.dat", :CHINESE],
+      ["Italiano", "italian.dat", :ITALIAN]
     ]
   }
 
