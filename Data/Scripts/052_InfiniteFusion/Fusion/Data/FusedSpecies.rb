@@ -343,8 +343,18 @@ module GameData
     def get_random_dex_entry()
       begin
         file_path = Settings::POKEDEX_ENTRIES_PATH
-        json_data = File.read(file_path)
-        all_body_entries  = HTTPLite::JSON.parse(json_data)
+        if getCurrentLanguage == :ITALIAN
+          it_path = "Data/pokedex/all_entries_it.json"
+          file_path = it_path if File.exist?(it_path)
+        end
+        @@dex_entries_cache_path ||= nil
+        @@dex_entries_cache_data ||= nil
+        if @@dex_entries_cache_path != file_path || !@@dex_entries_cache_data
+          json_data = File.read(file_path)
+          @@dex_entries_cache_data = HTTPLite::JSON.parse(json_data)
+          @@dex_entries_cache_path = file_path
+        end
+        all_body_entries = @@dex_entries_cache_data
 
 
         body_entry = all_body_entries[@body_pokemon.id_number.to_s].sample
